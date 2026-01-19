@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AGROSAVIA - Análisis de Datos</title>
+    <meta name="description" content="Análisis de datos agropecuarios con enfoque estadístico y visualización.">
+    <link rel="shortcut icon" href="./favicon.ico" type="image/x-icon">
+    <meta name="author" content="Alvaro Ruiz">
+    <link rel="stylesheet" type="text/css" href="css/mynormalize_ar.css">
+	<link rel="stylesheet" type="text/css" href="css/style.css">
+    <link rel="stylesheet" type="text/css" href="css/footer.css">
+    <link rel="stylesheet" type="text/css" href="css/root.css">
+    
+	<!-- Font roboto -->
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap" rel="stylesheet">
+	
+
+    <style>
+    </style>
+</head>
+<body>
+
+    <div class="contHeader wrapper1">
+    	<header class="header LayHeroImage">
+    		<!-- <figure class="herofig"><img src="" alt="Imagen de cabecera" class="herofig__img" /></figure> -->
+    		<div class="herodiv__tex">
+                <h1>Análisis de Datos Agropecuarios</h1>
+                <p class="subtitle">
+                    Exploración estadística, probabilidad y visualización aplicada a datos reales
+                </p>
+            </div>
+    	</header>
+	</div> 	
+
+	<!-- <nav class="navbar">
+		<ul>
+			<li><a href="#seccion1">Section 1</a></li>
+			<li><a href="#seccion2">Section 2</a></li>
+		</ul>
+	</nav> -->
+<main>
+    <!-- ARTÍCULO 1: RECONOCIMIENTO -->
+    <article id="reconocimiento">
+        <h1>Reconocimiento</h1>
+
+        <!-- Sección: Dataset crudo -->
+        <section class="seccion">
+            <div class="visual flex_column">
+                <h3>Vista previa del dataset crudo</h3>
+                <div class="texto_desbordado"> 
+                    "Departamento","Municipio","Cultivo","Estado","Topografia","Drenaje","Riego","Fertilizantes aplicados","Secuencial"<br/>
+                    "CUNDINAMARCA","FUNZA","Maíz","Por establecer","Plano","Buen drenaje","Aspersión","15-15-15","306"<br/>
+                    "CUNDINAMARCA","FUNZA","Ajo","Por establecer","Plano","Buen drenaje","Aspersión","UREA","677"<br/>
+                    "CUNDINAMARCA","FUNZA","Ajo","Por establecer","Plano","Buen drenaje","Aspersión","UREA","678"<br/>
+                    "CUNDINAMARCA","FUNZA","Ajo","Por establecer","Plano","No indica","No indica","No indica","1.047"<br/>
+                    "CUNDINAMARCA","FUNZA","Ajo","Por establecer","Plano","No indica","No indica","No indica","1.048"<br/>
+                    "CUNDINAMARCA","FUNZA","Ajo","Por establecer","Plano","No indica","No indica","No indica","1.049"<br/>
+                    "CUNDINAMARCA","FUNZA","Calas","Establecido","Plano","Buen drenaje","Aspersión","No indica","4.533"<br/>
+                    "CUNDINAMARCA","FUNZA","Calas","Establecido","Plano","Buen drenaje","Aspersión","No indica","4.583"<br/>
+                    "CUNDINAMARCA","FUNZA","Calas","Establecido","Plano","Buen drenaje","Aspersión","No indica","4.761"<br/>
+                    "CUNDINAMARCA","FUNZA","Ajo","Por establecer","Plano","Buen drenaje","Aspersión","No indica","7.144"<br/>
+                    "CUNDINAMARCA","FUNZA","Maracuyá","Por establecer","Ondulado","Buen drenaje","Goteo","No indica","7.395"<br/>
+                    "CUNDINAMARCA","FUNZA","Granadilla","Establecido","Plano","Buen drenaje","No indica","No indica","7.837"<br/>
+                    "CUNDINAMARCA","FUNZA","Maíz","Por establecer","Plano","Buen drenaje","Aspersión","BIOCOMPOST <br/>
+                    "CUNDINAMARCA","FUNZA","Gulupa","Por establecer","Plano","Buen drenaje","No indica","No indica","18.242"
+                    </br>...                   
+                </div>
+                <!-- <img src="https://picsum.photos/800/400?random=1" alt="Vista previa del dataset"> -->
+
+            </div>
+            <div class="texto">
+                <h2>Este es nuestro dataset de análisis</h2>
+                <p>El conjunto de datos corresponde a registros agrícolas levantados a nivel municipal (Funza, Cundinamarca), con información sobre cultivos, condiciones del terreno y prácticas de manejo.</p>
+                <p>Cada registro representa un lote agrícola con sus características.</p>
+                <p>En esta sección se presenta una vista preliminar del dataset crudo, previo a cualquier proceso de limpieza o transformación.</p>
+            </div>
+        </section>
+        <!-- Sección: Tipos de variables -->
+        <section class="seccion">
+            <div class="visual">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Columna</th>
+                            <th>Tipo</th>
+                            <th>Comentario</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Departamento</td>
+                            <td>Categórica nominal</td>
+                            <td>No tiene orden</td>
+                        </tr>
+                        <tr>
+                            <td>Municipio</td>
+                            <td>Categórica nominal</td>
+                            <td>No tiene orden</td>
+                        </tr>
+                        <tr>
+                            <td>Cultivo</td>
+                            <td>Categórica nominal</td>
+                            <td>No tiene orden</td>
+                        </tr>
+                        <tr>
+                            <td>Estado</td>
+                            <td>Categórica nominal</td>
+                            <td>No tiene orden</td>
+                        </tr>
+                        <tr>
+                            <td>Topografia</td>
+                            <td>Categórica ordinal</td>
+                            <td>Tiene orden implícito</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="texto">
+                <h2>Tipos de variables</h2>
+                <p>La mayoría de las variables son <strong>categóricas</strong> (nominales u ordinales), lo que limita los tipos de análisis estadísticos que podemos realizar.</p>
+                <p>El enfoque será <strong>exploratorio y descriptivo</strong>, centrado en distribuciones, frecuencias y asociaciones entre categorías.</p>
+            </div>
+        </section>
+        <!-- Sección: Características iniciales -->
+        <section class="seccion">
+            <div class="visual flex_column">
+                <h3>Municipio de Funza</h3>
+                <img src="./img/funza_mapa-800x400.jpg" alt="Estadísticas descriptivas">
+            </div>
+            <div class="texto">
+                <h2>Características iniciales</h2>
+                <ul>
+                    <li>El dataset tiene <strong>88 filas</strong> y <strong>9 columnas</strong></li>
+                    <li>Todas las columnas principales son de tipo <code>category</code></li>
+                    <li><strong>No hay valores nulos</strong> en los registros</li>
+                    <li>La cardinalidad varía entre 1 (Departamento) y 88 (id de los lotes)</li>
+                    <li>Cultivo tiene la mayor diversidad con <strong>27 valores únicos</strong></li>
+                </ul>
+            </div>
+        </section>
+        <!-- Sección: Normalización (comparación) -->
+        <section class="seccion full-width">
+            <div class="texto">
+                <h2>Cardinalidad y valores únicos</h2>
+                <p>Algunos valores poseen diferencias sutiles pero significativas a nivel de categorización debido a mayúsculas, tildes, espacios y variaciones semánticas de igual significado que crean categorías nuevas que deben normalizarse.</p>
+                <p>Por ejemplo, en la columna <strong>Riego</strong>, se detectaron inconsistencias que se agruparon bajo un mismo concepto:</p>
+            </div>
+           
+            <div class="comparacion">
+                <div class="comp-box sin-normalizar">
+                    <h3>❌ Sin normalizar</h3>
+                    <p><strong>Cardinalidad:</strong> 9</p>
+                    <ul>
+                        <li>- Aspersión</li>
+                        <li>- Cañon</li>
+                        <li>- Goteo</li>
+                        <li>- GOTEO</li>
+                        <li>- Manguera</li>
+                        <li>- No Indica</li>
+                        <li>- No indica</li>
+                        <li>- No Tiene</li>
+                        <li>- no</li>
+                    </ul>
+                </div>
+
+                <div class="comp-box normalizado">
+                    <h3>✅ Normalizado</h3>
+                    <p><strong>Cardinalidad:</strong> 6</p>
+                    <ul>
+                        <li>- Aspersión</li>
+                        <li>- Cañon</li>
+                        <li>- Goteo</li>
+                        <li>- Manguera</li>
+                        <li>- No indica</li>
+                        <li>- No tiene</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección: Valores únicos normalizados (ancho completo) -->
+        <section class="seccion full-width">
+            <div class="texto">
+                <h2>Valores únicos después de la normalización</h2>
+                <p>A continuación se presentan todas las categorías y sus valores únicos después del proceso de limpieza y normalización.</p>
+            </div>
+            <div class="with_doble">
+
+                <div class="categoria-grupo">
+                    <h3>Departamento</h3>
+                    <p class="cardinalidad">Cardinalidad: 1</p>
+                    <div class="valores">
+                        <span>CUNDINAMARCA</span>
+                    </div>
+                </div>
+
+                <div class="categoria-grupo">
+                    <h3>Municipio</h3>
+                    <p class="cardinalidad">Cardinalidad: 1</p>
+                    <div class="valores">
+                        <span>FUNZA</span>
+                    </div>
+                </div>
+
+                <div class="categoria-grupo">
+                    <h3>Cultivo</h3>
+                    <p class="cardinalidad">Cardinalidad: 27</p>
+                    <div class="valores">
+                        <span>Ajo</span>
+                        <span>Alfalfa</span>
+                        <span>Caducifolios</span>
+                        <span>Café</span>
+                        <span>Calas</span>
+                        <span>Clavel</span>
+                        <span>Fresa</span>
+                        <span>Granadilla</span>
+                        <span>Guisantes</span>
+                        <span>Gulupa</span>
+                        <span>Hipérico</span>
+                        <span>Hortalizas Varias</span>
+                        <span>Lechuga</span>
+                        <span>Maracuyá</span>
+                        <span>Maíz</span>
+                        <span>No Indica</span>
+                        <span>Papa de año</span>
+                        <span>Pasto</span>
+                        <span>Pasto Kikuyo</span>
+                        <span>Pasto KinGrass</span>
+                        <span>Pastos</span>
+                        <span>Quinua</span>
+                        <span>Ruscus</span>
+                        <span>Tomate</span>
+                        <span>Tomate de Arbol</span>
+                        <span>Uchuva</span>
+                        <span>Zanahoria</span>
+                    </div>
+                </div>
+
+                <div class="categoria-grupo">
+                    <h3>Estado</h3>
+                    <p class="cardinalidad">Cardinalidad: 3</p>
+                    <div class="valores">
+                        <span>Establecido</span>
+                        <span>No Indica</span>
+                        <span>Por Establecer</span>
+                    </div>
+                </div>
+
+                <div class="categoria-grupo">
+                    <h3>Topografia</h3>
+                    <p class="cardinalidad">Cardinalidad: 7</p>
+                    <div class="valores">
+                        <span>Moderadamente ondulado</span>
+                        <span>No indica</span>
+                        <span>Ondulado</span>
+                        <span>Pendiente</span>
+                        <span>Pendiente fuerte</span>
+                        <span>Pendiente moderada</span>
+                        <span>Plano</span>
+                    </div>
+                </div>
+
+                <div class="categoria-grupo">
+                    <h3>Drenaje</h3>
+                    <p class="cardinalidad">Cardinalidad: 4</p>
+                    <div class="valores">
+                        <span>Buen drenaje</span>
+                        <span>Mal drenaje</span>
+                        <span>No indica</span>
+                        <span>Regular drenaje</span>
+                    </div>
+                </div>
+
+                <div class="categoria-grupo">
+                    <h3>Riego</h3>
+                    <p class="cardinalidad">Cardinalidad: 6</p>
+                    <div class="valores">
+                        <span>Aspersión</span>
+                        <span>Cañon</span>
+                        <span>Goteo</span>
+                        <span>Manguera</span>
+                        <span>No Tiene</span>
+                        <span>No indica</span>
+                    </div>
+                </div>
+
+                <div class="categoria-grupo">
+                    <h3>Fertilizantes aplicados</h3>
+                    <p class="cardinalidad">Cardinalidad: 15</p>
+                    <div class="valores">
+                        <span>15-15-15</span>
+                        <span>biocompost 13-26-6</span>
+                        <span>calfos abono fosforico</span>
+                        <span>compos-triple 15</span>
+                        <span>compostaje y gallinaza</span>
+                        <span>foliar</span>
+                        <span>ninguno</span>
+                        <span>no indica</span>
+                        <span>quimico</span>
+                        <span>si</span>
+                        <span>triple 15-quimicos</span>
+                        <span>urea</span>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+    </article>
+
+  <!-- ARTÍCULO 2: DISTRIBUCIÓN POR CATEGORÍA -->
+  <article id="distribucion">
+    <h1>Distribución por Categoría</h1>
+
+    <!-- PMF: Cultivo (tabla) -->
+    <section class="seccion">
+      <div class="visual">
+        <table>
+          <thead>
+            <tr>
+              <th>Cultivo</th>
+              <th>Probabilidad</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Uchuva</td><td>0.159091</td></tr>
+            <tr><td>Lechuga</td><td>0.125000</td></tr>
+            <tr><td>Ajo</td><td>0.079545</td></tr>
+            <tr><td>Pasto Kikuyo</td><td>0.079545</td></tr>
+            <tr><td>No Indica</td><td>0.079545</td></tr>
+            <tr><td>Pastos</td><td>0.068182</td></tr>
+            <tr><td>Gulupa</td><td>0.045455</td></tr>
+            <tr><td>Hortalizas Varias</td><td>0.045455</td></tr>
+            <tr><td>Calas</td><td>0.034091</td></tr>
+            <tr><td>Tomate</td><td>0.034091</td></tr>
+            <tr><td>Quinua</td><td>0.034091</td></tr>
+            <tr><td>Fresa</td><td>0.022727</td></tr>
+            <tr><td>Maíz</td><td>0.022727</td></tr>
+            <tr><td>Hipérico</td><td>0.022727</td></tr>
+            <tr><td>Maracuyá</td><td>0.011364</td></tr>
+            <tr><td>Guisantes</td><td>0.011364</td></tr>
+            <tr><td>Granadilla</td><td>0.011364</td></tr>
+            <tr><td>Tomate de Arbol</td><td>0.011364</td></tr>
+            <tr><td>Zanahoria</td><td>0.011364</td></tr>
+            <tr><td>Ruscus</td><td>0.011364</td></tr>
+            <tr><td>Papa de año</td><td>0.011364</td></tr>
+            <tr><td>Clavel</td><td>0.011364</td></tr>
+            <tr><td>Caducifolios</td><td>0.011364</td></tr>
+            <tr><td>Pasto KinGrass</td><td>0.011364</td></tr>
+            <tr><td>Pasto</td><td>0.011364</td></tr>
+            <tr><td>Café</td><td>0.011364</td></tr>
+            <tr><td>Alfalfa</td><td>0.011364</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="texto">
+        <h2>PMF de Cultivo (P(Cultivo))</h2>
+        <p>Se calcula la distribución de cultivos para identificar cuáles aparecen con mayor frecuencia en el conjunto de datos.</p>
+        <p>Esta PMF no representa la probabilidad real de siembra en la región, sino la probabilidad empírica dentro del dataset observado.</p>
+      </div>
+    </section>
+
+    <!-- PMF: Cultivo (gráfica) -->
+    <section class="seccion">
+      <div class="visual">
+        <img
+          src="./img/pmf_cultivo-800x400.jpg"
+          alt="Gráfica de barras de la PMF de cultivos (top 12 por frecuencia) en la unidad territorial"
+        />
+      </div>
+      <div class="texto">
+        <h2>Gráfica PMF de Cultivo</h2>
+        <p>La PMF graficada permite comparar rápidamente la representatividad relativa de cada cultivo.</p>
+        <p>Para facilitar la lectura, se priorizan los 12 cultivos con mayor frecuencia y se interpretan como patrón dominante dentro del dataset.</p>
+      </div>
+    </section>
+
+    <!-- PMF: Riego (tabla) -->
+    <section class="seccion">
+      <div class="visual">
+        <table>
+          <thead>
+            <tr>
+              <th>Riego</th>
+              <th>Probabilidad</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>No indica</td><td>0.420455</td></tr>
+            <tr><td>Aspersión</td><td>0.375000</td></tr>
+            <tr><td>Goteo</td><td>0.068182</td></tr>
+            <tr><td>No Tiene</td><td>0.068182</td></tr>
+            <tr><td>Cañon</td><td>0.045455</td></tr>
+            <tr><td>Manguera</td><td>0.022727</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="texto">
+        <h2>PMF de Riego (P(Riego))</h2>
+        <p>Se calcula la distribución de sistemas de riego para evaluar concentración de registros y posibles sesgos por falta de información.</p>
+        <p>“No indica” domina la distribución, lo cual limita el análisis de adopción real de tecnologías de riego dentro del dataset.</p>
+      </div>
+    </section>
+
+    <!-- PMF: Riego (gráfica) -->
+    <section class="seccion">
+      <div class="visual">
+        <img
+          src="./img/pmf_riego-800x400.jpg"
+          alt="Gráfica de barras de la PMF de sistemas de riego en la unidad territorial"
+        />
+      </div>
+      <div class="texto">
+        <h2>Gráfica PMF de Riego</h2>
+        <p>El riego por aspersión es el sistema más frecuente entre los registros informados.</p>
+        <p>El riego por goteo presenta participación menor, lo que sugiere oportunidades de mejora o, alternativamente, sesgo por subregistro.</p>
+      </div>
+    </section>
+
+    <!-- PMF: Drenaje (tabla) -->
+    <section class="seccion">
+      <div class="visual">
+        <table>
+          <thead>
+            <tr>
+              <th>Drenaje</th>
+              <th>Probabilidad</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Buen drenaje</td><td>0.727273</td></tr>
+            <tr><td>No indica</td><td>0.181818</td></tr>
+            <tr><td>Regular drenaje</td><td>0.079545</td></tr>
+            <tr><td>Mal drenaje</td><td>0.011364</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="texto">
+        <h2>PMF de Drenaje (P(Drenaje))</h2>
+        <p>Se calcula la distribución del drenaje para identificar condiciones predominantes de manejo de exceso de agua en los predios registrados.</p>
+        <p>La proporción de “No indica” introduce incertidumbre, especialmente en cultivos sensibles al encharcamiento.</p>
+      </div>
+    </section>
+
+    <!-- PMF: Drenaje (gráfica) -->
+    <section class="seccion">
+      <div class="visual">
+        <img
+          src="./img/pmf_drenaje-800x400.jpg"
+          alt="Gráfica de barras de la PMF de tipos de drenaje en la unidad territorial"
+        />
+      </div>
+      <div class="texto">
+        <h2>Gráfica PMF de Drenaje</h2>
+        <p>Predomina “Buen drenaje”, lo que sugiere condiciones favorables en la mayoría de registros observados.</p>
+        <p>La categoría “No indica” debe tratarse como riesgo para la interpretación: no se puede asumir buen drenaje cuando no existe registro.</p>
+      </div>
+    </section>
+
+    <!-- PMF: Topografía (tabla) -->
+    <section class="seccion">
+      <div class="visual">
+        <table>
+          <thead>
+            <tr>
+              <th>Topografia</th>
+              <th>Probabilidad</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Plano</td><td>0.647727</td></tr>
+            <tr><td>Ondulado</td><td>0.159091</td></tr>
+            <tr><td>No indica</td><td>0.090909</td></tr>
+            <tr><td>Moderadamente ondulado</td><td>0.034091</td></tr>
+            <tr><td>Pendiente moderada</td><td>0.034091</td></tr>
+            <tr><td>Pendiente</td><td>0.022727</td></tr>
+            <tr><td>Pendiente fuerte</td><td>0.011364</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="texto">
+        <h2>PMF de Topografía (P(Topografia))</h2>
+        <p>Se calcula la distribución de topografía para entender qué condiciones físicas predominan en la unidad territorial registrada.</p>
+        <p>El predominio de terrenos planos puede favorecer mecanización y manejo homogéneo; pendientes son minoritarias pero relevantes para riesgos y prácticas de conservación.</p>
+      </div>
+    </section>
+
+    <!-- PMF: Topografía (gráfica) -->
+    <section class="seccion">
+      <div class="visual">
+        <img
+          src="./img/pmf_topo-800x400.jpg"
+          alt="Gráfica de barras de la PMF de topografía en la unidad territorial"
+        />
+      </div>
+      <div class="texto">
+        <h2>Gráfica PMF de Topografía</h2>
+        <p>Las categorías onduladas y con pendiente, aunque menos frecuentes, son críticas para evaluar a futuro manejo de escorrentía, erosión y viabilidad de ciertos sistemas de riego.</p>
+        <p>La presencia de “No indica” reduce la precisión de inferencias para algunos cultivos y debe considerarse explícitamente en recomendaciones.</p>
+      </div>
+    </section>
+
+  </article>
+
+    <!-- ARTÍCULO 3: RELACIÓN ENTRE VARIABLES CATEGÓRICAS Y CONCLUSIÓN -->
+    <article id="relaciones">
+    <h1>Relación entre Variables Categóricas y Conclusión</h1>
+
+    <!-- Contingencia: P(Riego | Cultivo) -->
+    <section class="seccion">
+        <div class="visual">
+        <table>
+            <caption>Tabla de contingencia normalizada: P(Riego | Cultivo) (top 12 cultivos)</caption>
+            <thead>
+            <tr>
+                <th>Cultivo</th>
+                <th>Aspersión</th>
+                <th>Cañon</th>
+                <th>Goteo</th>
+                <th>Manguera</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr><td>Uchuva</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+            <tr><td>Lechuga</td><td>9</td><td>0</td><td>0</td><td>0</td></tr>
+            <tr><td>Ajo</td><td>3</td><td>0</td><td>0</td><td>0</td></tr>
+            <tr><td>No Indica</td><td>2</td><td>0</td><td>0</td><td>0</td></tr>
+            <tr><td>Pasto Kikuyo</td><td>0</td><td>4</td><td>0</td><td>0</td></tr>
+            <tr><td>Pastos</td><td>2</td><td>0</td><td>0</td><td>0</td></tr>
+            <tr><td>Hortalizas Varias</td><td>3</td><td>0</td><td>0</td><td>0</td></tr>
+            <tr><td>Gulupa</td><td>1</td><td>0</td><td>0</td><td>0</td></tr>
+            <tr><td>Quinua</td><td>3</td><td>0</td><td>0</td><td>0</td></tr>
+            <tr><td>Tomate</td><td>0</td><td>0</td><td>2</td><td>1</td></tr>
+            <tr><td>Calas</td><td>3</td><td>0</td><td>0</td><td>0</td></tr>
+            <tr><td>Maíz</td><td>2</td><td>0</td><td>0</td><td>0</td></tr>
+            </tbody>
+            <tfoot>
+            <tr>
+                <th>Total</th><th>28</th><th>4</th><th>2</th><th>1</th>
+            </tr>
+            </tfoot>
+        </table>
+        </div>
+
+        <div class="texto">
+        <h2>Tabla de contingencia P(Riego | Cultivo)</h2>
+        <p>Se seleccionan los 12 cultivos más frecuentes según la PMF de Cultivo, se ordena por frecuencia total (descendente) y se excluyen categorías menos informativas para el objetivo de análisis (“No Tiene” y “No indica”).</p>
+        <p>El objetivo es observar patrones prácticos de asociación entre cultivo y sistema de riego reportado, con enfoque exploratorio.</p>
+        </div>
+    </section>
+
+    <!-- Contingencia: P(Topografía | Cultivo) -->
+    <section class="seccion">
+        <div class="visual">
+        <table>
+            <caption>Tabla de contingencia: P(Topografía | Cultivo) (Calas, Quinua, Hortalizas Varias, Gulupa)</caption>
+            <thead>
+            <tr>
+                <th>Cultivo</th>
+                <th>Moderadamente ondulado</th>
+                <th>No indica</th>
+                <th>Ondulado</th>
+                <th>Pendiente</th>
+                <th>Pendiente fuerte</th>
+                <th>Pendiente moderada</th>
+                <th>Plano</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr><td>Calas</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>3</td></tr>
+            <tr><td>Gulupa</td><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td><td>2</td></tr>
+            <tr><td>Hortalizas Varias</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>4</td></tr>
+            <tr><td>Quinua</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>3</td></tr>
+            </tbody>
+        </table>
+        </div>
+
+        <div class="texto">
+        <h2>Tabla de contingencia P(Topografía | Cultivo)</h2>
+        <p>Se valida la incidencia de la topografía para cultivos seleccionados, con el fin de contextualizar decisiones de riego y manejo agronómico.</p>
+        <p>La lectura se hace desde el patrón: qué topografías aparecen asociadas a cada cultivo, y qué tan consistente es la información registrada.</p>
+        </div>
+    </section>
+
+    <!-- Contingencia: P(Drenaje | Cultivo) -->
+    <section class="seccion">
+        <div class="visual">
+        <table>
+            <caption>Tabla de contingencia: P(Drenaje | Cultivo) (Calas, Quinua, Hortalizas Varias, Gulupa)</caption>
+            <thead>
+            <tr>
+                <th>Cultivo</th>
+                <th>Buen drenaje</th>
+                <th>Mal drenaje</th>
+                <th>No indica</th>
+                <th>Regular drenaje</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr><td>Calas</td><td>3</td><td>0</td><td>0</td><td>0</td></tr>
+            <tr><td>Gulupa</td><td>2</td><td>0</td><td>1</td><td>1</td></tr>
+            <tr><td>Hortalizas Varias</td><td>4</td><td>0</td><td>0</td><td>0</td></tr>
+            <tr><td>Quinua</td><td>3</td><td>0</td><td>0</td><td>0</td></tr>
+            </tbody>
+        </table>
+        </div>
+
+        <div class="texto">
+        <h2>Tabla de contingencia P(Drenaje | Cultivo)</h2>
+        <p>Se evalúa el drenaje como variable crítica para riesgo de encharcamiento y sanidad del cultivo, particularmente en especies sensibles.</p>
+        <p>La presencia de “No indica” debe considerarse como incertidumbre explícita y no como evidencia de drenaje adecuado.</p>
+        </div>
+    </section>
+
+    <!-- Análisis / Conclusión (full width) -->
+    <section class="seccion full-width">
+        <div class="texto">
+        <h2>Análisis del sistema de riego por cultivo</h2>
+
+        <p>El análisis de la tabla de contingencia muestra que el sistema de riego más común en los registros analizados es el <strong>riego por aspersión</strong>, con una clara dominancia frente a otros métodos como goteo, cañón o manguera.</p>
+
+        <p>En el caso de <strong>la lechuga</strong>, un cultivo hortícola cuyo principal valor comercial es la hoja, resulta llamativo que el sistema de riego predominante sea la aspersión. Este método puede incrementar el riesgo de enfermedades bacterianas y fúngicas al mojar el follaje, además de aumentar la suciedad en las hojas. Desde un punto de vista técnico, sería esperable una mayor presencia del riego por goteo, dado que este mejora la eficiencia en el uso del agua, reduce el contacto del follaje con la humedad, permite fertiriego y una mejor sanidad del cultivo. Sin embargo, en los registros analizados no se observa ningún caso de riego por goteo para este cultivo.</p>
+
+        <p>Una situación similar se presenta en <strong>el ajo</strong>. Aunque el tamaño muestral es reducido, todos los registros corresponden a riego por aspersión. Esto contrasta con las recomendaciones técnicas, ya que el riego por goteo es generalmente preferido en este cultivo por dirigir el agua directamente a la base de la planta, mejorar la eficiencia hídrica, permitir la fertirrigación y evitar sobre riego, por tanto, reducir el riesgo de enfermedades asociadas al exceso de humedad y al encharcamiento del suelo, que puede provocar pudrición de los bulbos.</p>
+
+        <p><strong>El pasto Kikuyo</strong> (Pennisetum clandestinum), utilizado principalmente como forraje en ganadería en climas fríos y zonas altas, presenta un patrón diferente. En este caso, el sistema de riego registrado es exclusivamente el riego por cañón, lo cual resulta coherente con la necesidad de aplicar riegos profundos y cubrir grandes áreas. En el caso de <strong>'Otros pastos' y 'Maiz'</strong>, aparecen asociados al riego por aspersión, un sistema viable cuando se realizan riegos más frecuentes y controlados (nota: no se especifica tipo de pastizal).</p>
+
+        <p><strong>El tomate</strong> es el único cultivo que muestra variabilidad en los sistemas de riego, con registros de goteo y manguera. Esta diversidad sugiere prácticas de manejo menos estandarizadas o adaptadas a condiciones específicas del predio, como disponibilidad de infraestructura, escala de producción o topografía.</p>
+
+        <p>En general, el resto de los cultivos registrados presenta una marcada predominancia del riego por aspersión. Sin embargo, en algunos casos <strong>—como hortalizas, quinua, lechuga y cala—</strong> podría esperarse una mayor adopción de sistemas de riego por goteo, dadas sus ventajas en eficiencia hídrica y manejo fitosanitario.</p>
+
+        <p>Y esque al considerar conjuntamente variables como la topografía y el drenaje para estos cultivos, los registros disponibles sugieren que, desde un punto de vista topografico y del drenaje del terreno, la implementación de riego por goteo podría ser viable en varios de estos cultivos. No obstante, sin profundizar en las condiciones agronómicas óptimas de cada especie y dado el tamaño reducido del conjunto de datos, estas observaciones deben interpretarse más como indicios (exploratorios).</p>
+
+        <p>Finalmente, aunque <strong>la uchuva</strong> es el cultivo más frecuente en el dataset, lamentablemente no presenta información válida sobre el sistema de riego tras el proceso de limpieza de datos. Esta ausencia limita cualquier interpretación técnica sobre su manejo hídrico.</p>
+
+
+
+        </div>
+    </section>
+
+    <!-- Fotos de contexto (full width) -->
+    <section class="seccion full-width">
+        <div class="texto">
+        <h2>Contexto territorial (Funza)</h2>
+        <p>Imágenes de referencia del municipio.</p>
+        <!-- https://www.agrosavia.co/nosotros/sedes/centro-de-investigaci%C3%B3n-tibaitat%C3%A1 -->
+        <p> Fuente imagenes: Agrosavia - C.I.tibaitatá </p>
+        </div>
+
+        <div class="visual" style="display:grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; background: transparent; padding: 0;">
+        <img src="./img/aeroponía-tibaitatá.jpg" alt="Fotografía de referencia del territorio rural de Funza para contextualizar el análisis agrícola">
+        <img src="./img/hato-tibaitatá.jpg" alt="Fotografía de referencia de infraestructura o paisaje agrícola de Funza para contextualizar decisiones de riego">
+        <img src="./img/invernaderos-de-uchuva-tibaitatá.jpg" alt="Fotografía de referencia de predios agrícolas en Funza para apoyar el contexto territorial del análisis">
+        </div>
+    </section>
+
+    </article>
+
+</main>
+
+<footer class="site-footer">
+  <section class="footer-meta" aria-labelledby="footer-title">
+    <div class="footer-inner">
+      <h2 id="footer-title">Información del Dataset y del Análisis</h2>
+
+      <div class="footer-grid">
+        <!-- Dataset -->
+        <div class="footer-card">
+          <h3>Dataset</h3>
+          <dl class="footer-dl">
+            <div class="footer-dl-row">
+              <dt>Fuente</dt>
+              <dd>AGROSAVIA – Corporación Colombiana de Investigación Agropecuaria</dd>
+            </div>
+
+            <div class="footer-dl-row">
+              <dt>Fecha de revisión</dt>
+              <dd><time datetime="2026-01">Enero de 2026</time></dd>
+            </div>
+
+            <div class="footer-dl-row">
+              <dt>Enlace al dataset original</dt>
+              <dd>
+                <a
+                  href="https://www.datos.gov.co/Agricultura-y-Desarrollo-Rural/Vista-Agrosavia-Municipio-Funza/x54s-e9nd/about_data"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  datos.gov.co – Vista Agrosavia Municipio Funza
+                </a>
+              </dd>
+            </div>
+
+            <div class="footer-dl-row">
+              <dt>Archivo original</dt>
+              <dd><code>vista_agrosavia_Municipio_Funza_20260111.csv</code></dd>
+            </div>
+          </dl>
+        </div>
+
+        <!-- Entorno -->
+        <div class="footer-card">
+          <h3>Entorno de trabajo</h3>
+          <p class="footer-muted">Entorno reproducible compuesto por:</p>
+          <ul class="footer-list">
+            <li>Docker (ver <code>Dockerfile</code>)</li>
+            <li>WSL con Ubuntu</li>
+            <li>Python</li>
+            <li>Librerías principales: Pandas, NumPy, Matplotlib, Seaborn, empiricaldist</li>
+          </ul>
+        </div>
+
+        <!-- Autor / Repo -->
+        <div class="footer-card">
+          <h3>Autor y repositorio</h3>
+          <p><strong>Álvaro Ruiz</strong></p>
+          <p class="footer-muted">Estudiante del Tecnólogo en Análisis y Desarrollo de Software (ADSO) – SENA</p>
+
+          <p class="footer-label">Repositorio GitHub (notebooks y análisis):</p>
+          <p class="footer-repo">
+            <span class="footer-repo-name">analisis-exploratorio-agrosavia-datos-categoricos</span><br />
+            <a
+              href="https://github.com/alvarohrv/analisis-exploratorio-agrosavia-datos-categoricos"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              https://github.com/alvarohrv/analisis-exploratorio-agrosavia-datos-categoricos
+            </a>
+          </p>
+        </div>
+      </div>
+
+      <p class="footer-bottom">
+        <span> <time datetime="2026">2026</time></span>
+        <span class="footer-dot">•</span>
+        <span>Documento de análisis agrícola</span>
+      </p>
+    </div>
+  </section>
+</footer>
+
+
+<script>
+    // Intersection Observer para animaciones al scroll
+    const secciones = document.querySelectorAll('.seccion');
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+            }
+        });
+    }, {
+        threshold: 0.15,
+        rootMargin: '0px 0px -50px 0px'
+    });
+
+    secciones.forEach(seccion => {
+        observer.observe(seccion);
+    });
+</script>
+
+</body>
+</html>
